@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nametrawl: AI Domain Name Generator with Availability Check</title>
+<meta name="description" content="Open-source AI domain name generator. Describe your project and get name ideas checked against DNS, RDAP and WHOIS, so you only see domains that are still free.">
+<link rel="canonical" href="https://tchoumi313.github.io/nametrawl/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b6e63">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nametrawl">
+<meta property="og:title" content="nametrawl: AI domain name generator that only shows available names">
+<meta property="og:description" content="Describe your project. Get domain names that are checked against DNS, RDAP and WHOIS before you see them. Open source.">
+<meta property="og:url" content="https://tchoumi313.github.io/nametrawl/">
+<meta property="og:image" content="https://tchoumi313.github.io/nametrawl/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nametrawl: domain name ideas that are still available">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nametrawl: AI domain name generator that only shows available names">
+<meta name="twitter:description" content="Describe your project. Get domain names checked against DNS, RDAP and WHOIS before you see them. Open source.">
+<meta name="twitter:image" content="https://tchoumi313.github.io/nametrawl/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tchoumi313.github.io/nametrawl/#website",
+      "url": "https://tchoumi313.github.io/nametrawl/",
+      "name": "nametrawl",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://tchoumi313.github.io/nametrawl/#software",
+      "name": "nametrawl",
+      "description": "Open-source AI domain name generator with a built-in availability check. It suggests domain names from a project description and checks each one against DNS, RDAP and WHOIS.",
+      "url": "https://tchoumi313.github.io/nametrawl/",
+      "image": "https://tchoumi313.github.io/nametrawl/og.png",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Cross-platform (Python 3.10+)",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Domain name suggestions from a text description",
+        "Domain availability check with DNS, RDAP and WHOIS",
+        "Command-line interface, Streamlit web UI and Python API",
+        "Local LLMs (LM Studio, Ollama) or OpenAI and Anthropic",
+        "Rule-based mode that needs no LLM"
+      ],
+      "sameAs": "https://github.com/tchoumi313/nametrawl"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "nametrawl",
+      "codeRepository": "https://github.com/tchoumi313/nametrawl",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.10+",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is nametrawl free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. nametrawl is MIT-licensed open source. The availability checks use public DNS, RDAP and WHOIS services that need no account. With a local model such as LM Studio or Ollama, it costs nothing to run." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check if a domain name is available from the command line?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Run: nametrawl check example.com another.io. It prints taken, available or unknown for each domain, and which service gave the answer." }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the availability check?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An available result comes from the registry itself, through RDAP or WHOIS, so it is reliable for whether a domain is registered right now. It cannot see prices: a name can be unregistered and still be a premium name. Always confirm at a registrar." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an OpenAI or Anthropic API key?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The default provider is a local LM Studio server, Ollama works too, and the rule-based mode uses no model at all." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which domain extensions are supported?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any TLD with an RDAP or WHOIS server, which covers .com, .net, .org, .io, .app, .dev, .ai, .co, .xyz and many country codes." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does nametrawl register the domain for me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It finds names that are free. You register the one you like at any registrar." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #fbfaf7;
+  --ink: #17201f;
+  --muted: #55625f;
+  --line: #dfe3df;
+  --accent: #0b6e63;
+  --accent-ink: #ffffff;
+  --code-bg: #10201e;
+  --code-ink: #dcebe7;
+  --code-dim: #86a19b;
+  --ok: #5fd39a;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1514;
+    --ink: #e7eeec;
+    --muted: #9aaaa6;
+    --line: #26322f;
+    --accent: #4fc3b0;
+    --accent-ink: #06211d;
+    --code-bg: #080f0e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); }
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header.site {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px 24px; padding: 18px 0; flex-wrap: wrap;
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+nav a:hover { color: var(--accent); }
+.hero { padding: 44px 0 20px; }
+h1 {
+  font-size: clamp(2rem, 5.2vw, 2.9rem); line-height: 1.14;
+  letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--accent); }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.button {
+  display: inline-block; padding: 10px 20px; border-radius: 8px;
+  font-weight: 600; text-decoration: none; border: 1px solid var(--accent);
+}
+.button.primary { background: var(--accent); color: var(--accent-ink); }
+.example {
+  margin: 34px 0 0; background: var(--code-bg); color: var(--code-ink);
+  border-radius: 10px; padding: 18px 20px; font: 0.9rem/1.55 var(--mono); overflow-x: auto;
+}
+.example .command { white-space: pre; }
+.example table { border-collapse: collapse; margin: 12px 0 10px; }
+.example th, .example td { padding: 3px 18px 3px 0; text-align: left; white-space: nowrap; }
+.example th { color: var(--code-dim); font-weight: 400; border-bottom: 1px solid #2b423e; }
+.example .available { color: var(--ok); }
+.example .number { text-align: right; }
+.example .summary, figcaption { color: var(--code-dim); }
+figcaption { font: 0.8rem var(--sans); margin-top: 8px; }
+section { padding: 40px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 1.55rem; letter-spacing: -0.01em; margin: 0 0 16px; }
+h3 { font-size: 1.05rem; margin: 26px 0 6px; }
+p { margin: 0 0 14px; }
+ol { margin: 0 0 14px; padding-left: 22px; }
+ol li { margin-bottom: 8px; }
+pre {
+  background: var(--code-bg); color: var(--code-ink); border-radius: 10px;
+  padding: 16px 18px; overflow-x: auto; font: 0.88rem/1.6 var(--mono); margin: 10px 0 0;
+}
+code { font-family: var(--mono); font-size: 0.92em; }
+.scroll { overflow-x: auto; }
+table.steps { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+table.steps th, table.steps td {
+  text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top;
+}
+table.steps th { color: var(--muted); font-weight: 600; }
+.quiet { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="./">nametrawl</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a href="#check">Availability check</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/tchoumi313/nametrawl">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>The AI domain name generator that only shows <em>available</em> names</h1>
+  <p class="lead">Describe your project. nametrawl suggests domain names and checks each
+  one against DNS, RDAP and WHOIS before you see it. It is open source and runs on your
+  own machine.</p>
+  <div class="actions">
+    <a class="button primary" href="https://github.com/tchoumi313/nametrawl">Get it on GitHub</a>
+    <a class="button" href="#install">Install</a>
+  </div>
+
+  <figure class="example" aria-label="Example nametrawl run in a terminal">
+    <div class="command">$ nametrawl suggest "AI tutor that helps kids learn math" -n 6 -t com,io,app --provider none</div>
+    <table>
+      <thead><tr><th class="number">#</th><th>Domain</th><th>Status</th><th class="number">Score</th></tr></thead>
+      <tbody>
+        <tr><td class="number">1</td><td>usekids.io</td><td class="available">available</td><td class="number">84</td></tr>
+        <tr><td class="number">2</td><td>usekids.app</td><td class="available">available</td><td class="number">82</td></tr>
+        <tr><td class="number">3</td><td>gettutor.io</td><td class="available">available</td><td class="number">82</td></tr>
+        <tr><td class="number">4</td><td>trytutor.io</td><td class="available">available</td><td class="number">82</td></tr>
+        <tr><td class="number">5</td><td>usetutor.io</td><td class="available">available</td><td class="number">80</td></tr>
+        <tr><td class="number">6</td><td>usetutor.app</td><td class="available">available</td><td class="number">78</td></tr>
+      </tbody>
+    </table>
+    <div class="summary">25 names x 3 TLDs over 1 round; 59 taken, 0 unknown.</div>
+    <figcaption>Real run from 7 December 2026, without an LLM. Availability changes over time.</figcaption>
+  </figure>
+</div>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p>Most domain name generators give you a long list, and you find out one by one that
+  the good names are taken. nametrawl does the checking for you.</p>
+  <ol>
+    <li>You describe the project in a sentence: what it does and who it is for.</li>
+    <li>An LLM suggests names, combined with the extensions you chose (.com, .io, .app, .dev, .ai and others).</li>
+    <li>Each domain is checked: DNS first, then the registry's RDAP service, then WHOIS.</li>
+    <li>Taken names are sent back to the model, so the next round tries other ideas.</li>
+    <li>It stops when it has found as many available domains as you asked for, and lists
+    short, easy to say names first.</li>
+  </ol>
+  <p>You can use a local model with LM Studio or Ollama, in which case your idea never
+  leaves your computer, or a hosted model from OpenAI or Anthropic. If no model is
+  running, a rule-based mode builds names from the keywords of your description.</p>
+  <p>The availability checks use public DNS, RDAP and WHOIS services, so they need no
+  account and no API key. If you already have names in mind, <code>nametrawl check</code>
+  tells you which ones are registered.</p>
+</section>
+
+<section id="install">
+  <h2>Install and use</h2>
+  <p class="quiet">Requires Python 3.10 or newer.</p>
+<pre><code>git clone https://github.com/tchoumi313/nametrawl.git
+cd nametrawl
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e '.[ui]'</code></pre>
+
+  <h3>Generate available domain names</h3>
+<pre><code>nametrawl suggest "eco-friendly coffee subscription for remote workers"
+nametrawl suggest "AI tutor for kids learning math" -n 20 -t com,ai,app --style playful</code></pre>
+
+  <h3>Check specific domains</h3>
+<pre><code>nametrawl check brewly.com brewly.io</code></pre>
+
+  <h3>Open the web page</h3>
+<pre><code>streamlit run src/nametrawl/app.py</code></pre>
+
+  <h3>Use it from Python</h3>
+<pre><code>import asyncio
+from nametrawl.config import Settings
+from nametrawl.pipeline import find_domains
+
+settings = Settings(provider="ollama", tlds=["com", "dev"])
+result = asyncio.run(find_domains("a habit tracker for runners", settings, target=5))
+for suggestion in result.available:
+    print(suggestion.domain, suggestion.status.value, suggestion.score)</code></pre>
+</section>
+
+<section id="check">
+  <h2>How the domain availability check works</h2>
+  <div class="scroll">
+  <table class="steps">
+    <thead><tr><th>Step</th><th>What it does</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>1. DNS</td><td>Looks for nameserver records</td><td>Found: <strong>taken</strong>, no further lookup</td></tr>
+      <tr><td>2. RDAP</td><td>Asks the registry, through the structured replacement for WHOIS</td><td>Not found: <strong>available</strong>. Record exists: <strong>taken</strong></td></tr>
+      <tr><td>3. WHOIS</td><td>For extensions with no RDAP server, such as .io, .co and .me</td><td>"Not found": <strong>available</strong></td></tr>
+      <tr><td>4. DNS only</td><td>When no registry service answers</td><td><strong>Likely available</strong>, labelled as unconfirmed</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="quiet" style="margin-top:16px">"Available" means not registered. A premium or
+  reserved name can still be expensive or impossible to buy, so confirm at a registrar
+  before you pay. A lookup that fails is reported as unknown, never as available.</p>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+
+  <h3>Is nametrawl free?</h3>
+  <p>Yes. nametrawl is MIT-licensed open source. The availability checks use public DNS,
+  RDAP and WHOIS services that need no account. With a local model such as LM Studio or
+  Ollama, it costs nothing to run.</p>
+
+  <h3>How do I check if a domain name is available from the command line?</h3>
+  <p>Run <code>nametrawl check example.com another.io</code>. It prints taken, available
+  or unknown for each domain, and which service gave the answer.</p>
+
+  <h3>How accurate is the availability check?</h3>
+  <p>An available result comes from the registry itself, through RDAP or WHOIS, so it is
+  reliable for whether a domain is registered right now. It cannot see prices: a name can
+  be unregistered and still be a premium name. Always confirm at a registrar.</p>
+
+  <h3>Do I need an OpenAI or Anthropic API key?</h3>
+  <p>No. The default provider is a local LM Studio server, Ollama works too, and the
+  rule-based mode uses no model at all.</p>
+
+  <h3>Which domain extensions are supported?</h3>
+  <p>Any TLD with an RDAP or WHOIS server, which covers .com, .net, .org, .io, .app, .dev,
+  .ai, .co, .xyz and many country codes.</p>
+
+  <h3>Does nametrawl register the domain for me?</h3>
+  <p>No. It finds names that are free. You register the one you like at any registrar.</p>
+</section>
+</main>
+
+<footer>
+  nametrawl is open source under the MIT license.
+  <a href="https://github.com/tchoumi313/nametrawl">Source on GitHub</a>,
+  <a href="https://github.com/tchoumi313/nametrawl/blob/main/docs/ARCHITECTURE.md">architecture</a>,
+  <a href="https://github.com/tchoumi313/nametrawl/issues">report an issue</a>.
+</footer>
+
+</div>
+</body>
+</html>
