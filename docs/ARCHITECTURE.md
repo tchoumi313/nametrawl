@@ -32,13 +32,13 @@ front-end (an HTTP API, an MCP server) would be one more small file.
 
 | Module | Responsibility | Main names |
 |---|---|---|
-| `config.py` | Reads `NAMETRAWL_*` environment variables and `.env` into a dataclass. | `Settings`, `PROVIDERS`, `DEFAULT_TLDS`, `parse_tlds()` |
+| `config.py` | Reads `NAMETRAWL_*` environment variables, and a `.env` file found from the current directory upward, into a dataclass. | `Settings`, `PROVIDERS`, `DEFAULT_TLDS`, `parse_tlds()` |
 | `llm.py` | Builds a LangChain chat model for the chosen provider. LM Studio, Ollama and OpenAI share `ChatOpenAI` with a different base URL. Anthropic is an optional extra. `none` returns no model. | `build_llm()`, `LLMUnavailable` |
 | `generator.py` | Produces name labels (the part before the extension), from the LLM or from keyword rules. Every label goes through `normalize_label()` so it is a valid DNS label. | `llm_labels()`, `rule_labels()`, `parse_labels()`, `keywords()` |
 | `availability.py` | Decides whether a domain is registered. Async, limited concurrency, one lookup per domain per run. | `AvailabilityChecker`, `check_domains()`, `Status`, `CheckResult` |
 | `ranking.py` | Scores a domain from 0 to 100: length, hyphens and digits, how easy it is to say, the extension, and a match with the description. | `score()`, `pronounceability()` |
 | `pipeline.py` | Runs the generate, check, rank loop. | `find_domains()`, `SearchResult`, `Suggestion` |
-| `cli.py` | `nametrawl suggest` and `nametrawl check`. | Typer `app` |
+| `cli.py` | `nametrawl suggest`, `nametrawl check`, and `nametrawl ui` to start the Streamlit page. | Typer `app` |
 | `app.py` | Streamlit page: description, style, provider, extensions, results table. | `show_result()` |
 
 ## Search loop
@@ -163,6 +163,8 @@ The tests in `tests/` run offline.
 - `test_generator.py`: label normalization, JSON and line parsing, rule-based
   names.
 - `test_ranking.py`: ranking order.
+- `test_config.py`: a `.env` file in the current directory is read.
+- `test_cli.py`: the `ui` command, with and without Streamlit installed.
 - `test_availability.py`: HTTP calls are mocked with `respx`, DNS and WHOIS are
   replaced on the checker. It covers each status, the cache and WHOIS parsing.
 
@@ -199,4 +201,6 @@ tests/
     test_availability.py
     test_generator.py
     test_ranking.py
+    test_config.py
+    test_cli.py
 ```

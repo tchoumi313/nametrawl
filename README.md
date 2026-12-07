@@ -103,10 +103,8 @@ nametrawl check brewly.com brewly.io
 Needs the `ui` extra.
 
 ```bash
-streamlit run "$(python -c 'import nametrawl, pathlib; print(pathlib.Path(nametrawl.__file__).with_name("app.py"))')"
+nametrawl ui
 ```
-
-From a clone of the repository, `streamlit run src/nametrawl/app.py` does the same.
 
 ### Python API
 
@@ -132,8 +130,9 @@ for suggestion in result.available:
 | `none` | nothing, names come from keyword rules |
 
 If the model cannot be reached, nametrawl switches to the rule-based mode and says so.
-Defaults can be set with environment variables such as `NAMETRAWL_PROVIDER` and
-`NAMETRAWL_TLDS`. The full list is in [.env.example](.env.example).
+Defaults such as `NAMETRAWL_PROVIDER` and `NAMETRAWL_TLDS` can be set as environment
+variables, or in a `.env` file in the folder where you run the command. The full
+list is in [.env.example](.env.example).
 
 ## How the availability check works
 
