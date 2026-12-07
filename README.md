@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![GitHub stars](https://img.shields.io/github/stars/tchoumi313/nametrawl?style=social)](https://github.com/tchoumi313/nametrawl/stargazers)
+[![Follow tchoumi313](https://img.shields.io/github/followers/tchoumi313?style=social&label=Follow)](https://github.com/tchoumi313)
 
 nametrawl is an open-source domain name generator that only shows names that are
 not registered yet. You describe your project, it suggests domain names, and it
@@ -35,6 +37,7 @@ tried on 3 extensions, 59 already taken. Availability changes over time.
 - [LLM providers](#llm-providers)
 - [How the availability check works](#how-the-availability-check-works)
 - [FAQ](#faq)
+- [Support the project](#support-the-project)
 
 ## How it works
 
@@ -171,6 +174,12 @@ No. It finds names that are free. You register the one you like at any registrar
 **Can I use it in my own Python code?**
 Yes, see [Python API](#python-api). `find_domains()` returns ranked suggestions,
 and `nametrawl.availability.check_domains()` checks a list of domains.
+
+## Support the project
+
+If nametrawl helped you find a name, [star the repository](https://github.com/tchoumi313/nametrawl). Stars help
+other people find the project. To hear about new versions,
+[follow tchoumi313](https://github.com/tchoumi313) on GitHub.
 
 ## Development
 
