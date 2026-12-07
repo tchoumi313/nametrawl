@@ -3,9 +3,10 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
-load_dotenv()
+# the default search starts from the package folder, not from where the command runs
+load_dotenv(find_dotenv(usecwd=True))
 
 PROVIDERS = ("lmstudio", "ollama", "openai", "anthropic", "none")
 DEFAULT_TLDS = ["com", "io", "app", "dev", "co"]
