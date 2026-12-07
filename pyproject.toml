@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "nametrawl"
 version = "0.1.0"
 description = "AI domain name generator with built-in availability check (DNS, RDAP, WHOIS). CLI, Streamlit UI and Python library."
+readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 keywords = [
