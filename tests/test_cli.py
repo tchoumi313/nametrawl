@@ -18,6 +18,7 @@ def test_ui_runs_streamlit_on_the_packaged_page(monkeypatch: pytest.MonkeyPatch)
         commands.append(command)
         return 0
 
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: object())
     monkeypatch.setattr(subprocess, "call", record)
 
     result = runner.invoke(cli.app, ["ui"])
