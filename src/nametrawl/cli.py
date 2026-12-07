@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
+import subprocess
+import sys
+from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -67,6 +71,15 @@ def check(
     for result in asyncio.run(check_domains(domains)):
         table.add_row(result.domain, _STATUS_MARKUP[result.status], _via(result))
     console.print(table)
+
+
+@app.command(help="Open the web page in your browser (needs the ui extra).")
+def ui() -> None:
+    if importlib.util.find_spec("streamlit") is None:
+        console.print('[red]Streamlit is not installed.[/] Run: pip install "nametrawl\\[ui]"')
+        raise typer.Exit(1)
+    page = Path(__file__).with_name("app.py")
+    raise typer.Exit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(page)]))
 
 
 def _settings(
