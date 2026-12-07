@@ -46,6 +46,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Cross-platform (Python 3.10+)",
       "softwareVersion": "0.1.0",
+      "downloadUrl": "https://pypi.org/project/nametrawl/",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -256,10 +257,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
 <section id="install">
   <h2>Install and use</h2>
   <p class="quiet">Requires Python 3.10 or newer.</p>
-<pre><code>git clone https://github.com/tchoumi313/nametrawl.git
-cd nametrawl
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -e '.[ui]'</code></pre>
+<pre><code>pip install nametrawl</code></pre>
 
   <h3>Generate available domain names</h3>
 <pre><code>nametrawl suggest "eco-friendly coffee subscription for remote workers"
@@ -269,7 +267,8 @@ nametrawl suggest "AI tutor for kids learning math" -n 20 -t com,ai,app --style 
 <pre><code>nametrawl check brewly.com brewly.io</code></pre>
 
   <h3>Open the web page</h3>
-<pre><code>streamlit run src/nametrawl/app.py</code></pre>
+<pre><code>pip install "nametrawl[ui]"
+streamlit run "$(python -c 'import nametrawl, pathlib; print(pathlib.Path(nametrawl.__file__).with_name("app.py"))')"</code></pre>
 
   <h3>Use it from Python</h3>
 <pre><code>import asyncio
@@ -343,6 +342,7 @@ for suggestion in result.available:
 <footer>
   nametrawl is open source under the MIT license.
   <a href="https://github.com/tchoumi313/nametrawl">Source on GitHub</a>,
+  <a href="https://pypi.org/project/nametrawl/">PyPI</a>,
   <a href="https://github.com/tchoumi313/nametrawl/blob/main/docs/ARCHITECTURE.md">architecture</a>,
   <a href="https://github.com/tchoumi313/nametrawl/issues">report an issue</a>.
 </footer>

@@ -1,5 +1,6 @@
 # nametrawl: AI domain name generator with availability check
 
+[![PyPI](https://img.shields.io/pypi/v/nametrawl.svg)](https://pypi.org/project/nametrawl/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![GitHub stars](https://img.shields.io/github/stars/tchoumi313/nametrawl?style=social)](https://github.com/tchoumi313/nametrawl/stargazers)
@@ -59,14 +60,15 @@ description. The names are plainer, but the availability check is the same.
 Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/tchoumi313/nametrawl.git
-cd nametrawl
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e '.[ui]'
-cp .env.example .env
+pip install nametrawl
 ```
 
-Add `anthropic` to the extras to use Claude, and `dev` to run the tests.
+Two optional extras:
+
+| Extra | Install | Adds |
+|---|---|---|
+| `ui` | `pip install "nametrawl[ui]"` | the Streamlit web page |
+| `anthropic` | `pip install "nametrawl[anthropic]"` | Claude models |
 
 ## Usage
 
@@ -98,9 +100,13 @@ nametrawl check brewly.com brewly.io
 
 ### Web UI (Streamlit)
 
+Needs the `ui` extra.
+
 ```bash
-streamlit run src/nametrawl/app.py
+streamlit run "$(python -c 'import nametrawl, pathlib; print(pathlib.Path(nametrawl.__file__).with_name("app.py"))')"
 ```
+
+From a clone of the repository, `streamlit run src/nametrawl/app.py` does the same.
 
 ### Python API
 
@@ -122,11 +128,12 @@ for suggestion in result.available:
 | `lmstudio` | LM Studio server running (default, local, free) |
 | `ollama` | Ollama running |
 | `openai` | `OPENAI_API_KEY` |
-| `anthropic` | `pip install -e '.[anthropic]'` and `ANTHROPIC_API_KEY` |
+| `anthropic` | `pip install "nametrawl[anthropic]"` and `ANTHROPIC_API_KEY` |
 | `none` | nothing, names come from keyword rules |
 
 If the model cannot be reached, nametrawl switches to the rule-based mode and says so.
-Settings live in `.env` (see [.env.example](.env.example)).
+Defaults can be set with environment variables such as `NAMETRAWL_PROVIDER` and
+`NAMETRAWL_TLDS`. The full list is in [.env.example](.env.example).
 
 ## How the availability check works
 
@@ -184,7 +191,10 @@ other people find the project. To hear about new versions,
 ## Development
 
 ```bash
-pip install -e '.[dev]'
+git clone https://github.com/tchoumi313/nametrawl.git
+cd nametrawl
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e '.[dev,ui]'
 pytest
 mypy src --ignore-missing-imports
 ```
